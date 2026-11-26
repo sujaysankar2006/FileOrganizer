@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aura-smart-organizer"
+version = "0.1.0"
+description = "Privacy-first, recoverable local file organization for macOS"
+requires-python = ">=3.9"
+dependencies = ["pydantic>=2.10,<3", "Pillow>=11,<13", "watchdog>=6,<7", "python-docx>=1.1,<2", "pypdf>=5,<7"]
+
+[project.optional-dependencies]
+heic = ["pillow-heif>=0.21,<2"]
+ocr = ["PyMuPDF>=1.25,<2"]
+test = ["pytest>=8,<9"]
+
+[project.scripts]
+aura = "aura.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["aura*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
